@@ -92,4 +92,22 @@ describe("StockShieldWorkspace UI & Accessibility", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
+
+  it("renders the AI What-If Scenario Copilot and AI Transparency & Limitations panel", () => {
+    render(<StockShieldWorkspace initialSimulation={INITIAL_SIM} />);
+
+    expect(screen.getByLabelText(/AI What-If Scenario Copilot/i)).toBeInTheDocument();
+    const whatIfInput = screen.getByLabelText(/What-If scenario prompt/i);
+    expect(whatIfInput).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /99% SL \+ PCMC 7d/i }));
+    expect(whatIfInput).toHaveValue("What if PCMC Bearings delays 7 days and we raise service level to 99%?");
+
+    expect(screen.getByLabelText(/AI Transparency, Limitations, and Pre-Existing Work Disclosure/i)).toBeInTheDocument();
+    expect(screen.getByText(/Representative Input/i)).toBeInTheDocument();
+    expect(screen.getByText(/Pre-Existing Base Disclosure/i)).toBeInTheDocument();
+
+    const toggleBtn = screen.getByRole("button", { name: /Hide Details/i });
+    fireEvent.click(toggleBtn);
+    expect(screen.getByRole("button", { name: /Show Details/i })).toBeInTheDocument();
+  });
 });

@@ -37,6 +37,9 @@ export const CUSTOMER_IDS: readonly CustomerId[] = [
 ];
 
 export const SERVICE_LEVELS: readonly ServiceLevel[] = [90, 95, 99];
+export const MAX_BUDGET_INR = 2_000_000;
+export const MAX_WHAT_IF_CHARS = 1_500;
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 export const VOICE_LANG_OPTIONS: ReadonlyArray<{
   value: VoiceLang;

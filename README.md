@@ -1,9 +1,12 @@
-# StockShield — Disruption-First Procurement Decision Layer
+# StockShield — AI What-If Supply Chain Copilot (AI OpenBuild 2026)
 
-**Track:** Campus & Industries: Building Smarter Ecosystems (**Industries** Vertical)  
-**Hackathon:** PromptWars x ABC NMIET 2026  
-**Live Application:** https://stockshield-nmiet-2026.vercel.app  
-**Public Repository:** https://github.com/vivekonkarnathbharati/stockshield-nmiet-2026
+> **Pre-Existing Work Disclosure (AI OpenBuild Rules Compliance):**  
+> **Pre-existing base:** StockShield deterministic inventory engine, Monte Carlo simulator, and dashboard (`stockshield-nmiet-2026`).  
+> **Built new for AI OpenBuild 2026:** **Natural-Language AI What-If Scenario Copilot** (`POST /api/what-if`, `src/lib/ai/whatIf.ts`, `WhatIfCopilotPanel.tsx`), **Mitigation & Supplier-Negotiation Draft Synthesizer**, and the in-app **AI Transparency, Representative I/O & Limitations Panel** (`AiTransparencyCard.tsx`).
+
+**Event:** AI OpenBuild 2026  
+**Track:** Practical AI Decision-Support / Supply Chain Copilot  
+**Live Application:** https://stockshield-nmiet-2026.vercel.app *(deploy your OpenBuild copy to update)*
 
 ---
 
@@ -38,7 +41,9 @@ Using an **"AI Proposes, App Decides"** architecture:
 | **Intelligent Logical Decision-Making** | ABC-XYZ matrix, EOQ, Safety Stock, ROP, seeded CRN Monte Carlo, greedy PO optimizer & Pareto frontier | `src/lib/engine/*.ts`, `src/lib/export/*.ts` |
 | **AI Where It Adds Genuine Value** | Gemini shock extraction + isolated executive trade-off brief + natural EN/HI/MR TTS synthesis (`/api/tts`) with `AbortController` timeouts & deterministic fallbacks | `src/lib/ai/*.ts`, `src/app/api/analyze/route.ts`, `src/app/api/tts/route.ts` |
 | **Security & Responsible Implementation** | Server-only API key, `20 KB` streaming body cap (`413`), LRU IP rate limiter, validator & quote verification | `src/lib/security/*.ts`, `next.config.ts` |
-| **Code Quality & Testing** | ESLint enforced (`complexity <= 15`, `max-params <= 5`, `max-lines <= 250`, `max-lines-per-function <= 60`), 42 Vitest/RTL tests across 11 test files + live smoke script | `eslint.config.mjs`, `src/__tests__/*`, `scripts/smoke.ts` |
+| **New AI What-If Copilot** | Natural-language scenario translator (`shocks`, `budgetInr`, `serviceLevel`, `allowExpedited`), pre/post risk delta, mitigation bullets & supplier-negotiation draft with deterministic fallback | `src/app/api/what-if/route.ts`, `src/lib/ai/whatIf.ts`, `src/components/WhatIfCopilotPanel.tsx` |
+| **AI Transparency & Limitations** | Model disclosure (`gemini-3.5-flash-lite`), representative input→output example, explicit failure modes/constraints & pre-existing work disclosure card | `src/components/AiTransparencyCard.tsx` |
+| **Code Quality & Testing** | ESLint enforced (`complexity <= 15`, `max-params <= 5`, `max-lines <= 250`, `max-lines-per-function <= 60`), 45 Vitest/RTL tests across 12 test files + live smoke script | `eslint.config.mjs`, `src/__tests__/*`, `scripts/smoke.ts` |
 
 ---
 
@@ -76,12 +81,13 @@ flowchart LR
 ```text
 src/
 ├── app/
-│   ├── api/{health,simulate,analyze,tts}/route.ts
+│   ├── api/{health,simulate,analyze,tts,what-if}/route.ts
 │   ├── globals.css
 │   ├── icon.svg
 │   ├── layout.tsx
 │   └── page.tsx
 ├── components/
+│   ├── AiTransparencyCard.tsx
 │   ├── AuditDetailModal.tsx
 │   ├── AuditPanel.tsx
 │   ├── BudgetFrontier.tsx
@@ -104,16 +110,17 @@ src/
 │   ├── StockShieldWorkspace.tsx
 │   ├── ThreeStageStrip.tsx
 │   ├── VoiceAndFileBar.tsx
+│   ├── WhatIfCopilotPanel.tsx
 │   └── WorkspaceShell.tsx
 ├── data/{presets.ts,skus.ts}
 ├── hooks/{stockShieldApi.ts,useCopyToClipboard.ts,useStockShield.ts}
 ├── lib/
-│   ├── ai/{client.ts,explainer.ts,parser.ts,template.ts,tts.ts}
+│   ├── ai/{client.ts,explainer.ts,parser.ts,template.ts,tts.ts,whatIf.ts}
 │   ├── engine/{abcXyz.ts,continuity.ts,csvImport.ts,frontier.ts,inventoryMath.ts,knapsack.ts,knapsackHelpers.ts,monteCarlo.ts}
 │   ├── export/{cfoBrief.ts,indicNumbers.ts,poMessageDrafts.ts,screenExplain.ts}
 │   ├── security/{bodyLimit.ts,rateLimit.ts,simParams.ts,validator.ts,validatorHelpers.ts}
 │   ├── {constants.ts,format.ts,types.ts}
-└── __tests__/*.test.{ts,tsx} (11 files, 42 tests)
+└── __tests__/*.test.{ts,tsx} (12 files, 45+ tests)
 ```
 
 ---

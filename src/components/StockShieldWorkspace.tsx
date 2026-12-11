@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import dynamic from "next/dynamic";
+import { AiTransparencyCard } from "@/components/AiTransparencyCard";
 import { AuditPanel } from "@/components/AuditPanel";
 import { BudgetFrontier } from "@/components/BudgetFrontier";
 import { ContinuityTimeline } from "@/components/ContinuityTimeline";
@@ -12,6 +13,7 @@ import { ImpactStrip } from "@/components/ImpactStrip";
 import { PoTable } from "@/components/PoTable";
 import { Sidebar } from "@/components/Sidebar";
 import { ThreeStageStrip } from "@/components/ThreeStageStrip";
+import { WhatIfCopilotPanel } from "@/components/WhatIfCopilotPanel";
 import {
   useResponsiveSidebar,
   useThemeMode,
@@ -45,6 +47,13 @@ function SimulatorTabView({ s }: { s: ReturnType<typeof useStockShield> }) {
         loading={s.loading} error={s.error} voiceLang={s.voiceLang} onVoiceLangChange={s.setVoiceLang}
         shocks={s.shocks} onRemoveShock={s.removeShock}
       />
+      <WhatIfCopilotPanel
+        shocks={s.shocks} budgetInr={s.budgetInr} serviceLevel={s.serviceLevel}
+        allowExpedited={s.allowExpedited} expeditedEtaDays={s.expeditedEtaDays}
+        expeditedPremiumPct={s.expeditedPremiumPct} simIterations={s.simIterations}
+        isCustomCatalog={s.isCustomCatalog} activeSkus={s.activeSkus}
+        onApplyScenario={s.applyWhatIfResult}
+      />
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <div className="xl:col-span-2">
           {skuResult && skuMetrics && (
@@ -71,6 +80,7 @@ function SimulatorTabView({ s }: { s: ReturnType<typeof useStockShield> }) {
         capitalUsedInr={s.simulation.capitalUsedInr} simulation={s.simulation} selectedSkuId={s.selectedSkuId}
         allowExpedited={s.allowExpedited} onEnableExpedited={s.toggleExpedited} onSelectSku={s.setSelectedSkuId}
       />
+      <AiTransparencyCard />
     </div>
   );
 }
@@ -151,7 +161,7 @@ export function StockShieldWorkspace({ initialSimulation }: { initialSimulation:
         activeTab={activeTab} theme={theme} onThemeChange={onThemeChange} activePresetLabel={activePresetLabel}
       />
       <footer className="border-t border-slate-200 bg-white px-4 py-3 text-center text-xs text-slate-500">
-        StockShield Demo · Synthetic manufacturing data · Simulation-based estimates · No purchase orders are executed
+        StockShield · AI OpenBuild 2026 Edition (Base: stockshield-nmiet-2026 + New: Natural-Language What-If Copilot &amp; AI Transparency Panel) · Estimates only
       </footer>
     </div>
   );

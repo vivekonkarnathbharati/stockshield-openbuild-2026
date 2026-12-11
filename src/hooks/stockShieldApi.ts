@@ -4,7 +4,7 @@ import { downloadTextFile } from "@/lib/format";
 import { validateStructuredShocks } from "@/lib/security/validator";
 import type {
   AnalyzeResponse, AuditEntry, PoRecommendation, PresetScenario,
-  ServiceLevel, SimulationSummary, SkuItem, SupplyShock, VoiceLang,
+  ServiceLevel, SimulationSummary, SkuItem, SupplyShock, VoiceLang, WhatIfResponse,
 } from "@/lib/types";
 import type { CsvImportSummary } from "@/lib/engine/csvImport";
 
@@ -108,6 +108,47 @@ export async function fetchAnalysis(st: WorkspaceState, trimmed: string) {
     return { ok: true as const, data };
   } catch {
     return { ok: false as const, error: "Network error while contacting /api/analyze." };
+  }
+}
+
+export async function fetchWhatIf(
+  st: Pick<
+    WorkspaceState,
+    | "shocks"
+    | "budgetInr"
+    | "serviceLevel"
+    | "allowExpedited"
+    | "expeditedEtaDays"
+    | "expeditedPremiumPct"
+    | "simIterations"
+    | "isCustomCatalog"
+    | "activeSkus"
+  >,
+  query: string
+) {
+  try {
+    const res = await fetch("/api/what-if", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query,
+        currentShocks: st.shocks,
+        budgetInr: st.budgetInr,
+        serviceLevel: st.serviceLevel,
+        allowExpedited: st.allowExpedited,
+        expeditedEtaDays: st.expeditedEtaDays,
+        expeditedPremiumPct: st.expeditedPremiumPct,
+        iterations: st.simIterations,
+        customSkus: st.isCustomCatalog ? st.activeSkus : null,
+      }),
+    });
+    const data = await parseJsonSafely<WhatIfResponse & { error?: string }>(res);
+    if (!res.ok || !data) {
+      return { ok: false as const, error: data?.error ?? `What-If failed (${res.status}).` };
+    }
+    return { ok: true as const, data };
+  } catch {
+    return { ok: false as const, error: "Network error while contacting /api/what-if." };
   }
 }
 

@@ -165,3 +165,33 @@ export interface AnalyzeResponse {
   explanationBullets: string[];
   explanationSource: "gemini" | "template";
 }
+
+export interface WhatIfScenarioParams {
+  shocks: SupplyShock[];
+  budgetInr: number;
+  serviceLevel: ServiceLevel;
+  allowExpedited: boolean;
+  interpretationSummary: string;
+}
+
+export interface WhatIfDeltaSummary {
+  riskBeforeScenarioPct: number;
+  riskAfterScenarioPct: number;
+  lossAvoidedBeforeInr: number;
+  lossAvoidedAfterInr: number;
+  recommendedPosCount: number;
+  capitalUsedInr: number;
+}
+
+export interface WhatIfResponse {
+  query: string;
+  model: string;
+  source: "gemini" | "fallback";
+  fallbackReason?: string;
+  auditLog: AuditEntry[];
+  scenario: WhatIfScenarioParams;
+  delta: WhatIfDeltaSummary;
+  mitigationSteps: string[];
+  negotiationDraft: string;
+  simulation: SimulationSummary;
+}

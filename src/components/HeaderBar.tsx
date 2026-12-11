@@ -42,7 +42,7 @@ export const HeaderBar = memo(function HeaderBar({
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-lg font-bold tracking-tight text-slate-900">StockShield</h1>
               <span className="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#4f46e5]">
-                Industrial Supply Chain Intelligence
+                AI OpenBuild 2026 · What-If Copilot
               </span>
             </div>
             <p className="text-xs text-slate-600">Protecting Production. Empowering Decisions.</p>

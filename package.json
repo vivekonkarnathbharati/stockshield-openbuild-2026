@@ -1,6 +1,6 @@
 {
-  "name": "stockshield-nmiet-2026",
-  "version": "0.1.0",
+  "name": "stockshield-openbuild-2026",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
