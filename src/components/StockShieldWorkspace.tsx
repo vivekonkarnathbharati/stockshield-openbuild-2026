@@ -75,10 +75,12 @@ function SimulatorTabView({ s }: { s: ReturnType<typeof useStockShield> }) {
         onSelectBudget={s.setBudgetInr}
       />
       <PoTable
-        skus={s.activeSkus} recommendations={s.simulation.recommendations} skuResults={s.simulation.skuResults}
-        abcXyzMap={s.simulation.abcXyzMap} budgetInr={s.simulation.budgetInr}
-        capitalUsedInr={s.simulation.capitalUsedInr} simulation={s.simulation} selectedSkuId={s.selectedSkuId}
-        allowExpedited={s.allowExpedited} onEnableExpedited={s.toggleExpedited} onSelectSku={s.setSelectedSkuId}
+        skus={s.activeSkus}
+        simulation={s.simulation}
+        selectedSkuId={s.selectedSkuId}
+        allowExpedited={s.allowExpedited}
+        onEnableExpedited={s.toggleExpedited}
+        onSelectSku={s.setSelectedSkuId}
       />
       <AiTransparencyCard />
     </div>

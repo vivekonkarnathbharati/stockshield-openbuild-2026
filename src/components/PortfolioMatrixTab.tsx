@@ -49,12 +49,23 @@ function HealthBarRow({ label, counts, total }: { label: string; counts: { criti
   );
 }
 
+function findTopExposedSku(matching: readonly SkuItem[], simulation: SimulationSummary): SkuItem | undefined {
+  let top: SkuItem | undefined;
+  let maxLoss = -1;
+  for (const s of matching) {
+    const loss = simulation.skuResults[s.id]?.expectedLossBeforeInr ?? 0;
+    if (!top || loss > maxLoss) {
+      top = s;
+      maxLoss = loss;
+    }
+  }
+  return top;
+}
+
 function MatrixCell({ code, matching, simulation, onInspectSku }: { code: string; matching: readonly SkuItem[]; simulation: SimulationSummary; onInspectSku: (skuId: string) => void }) {
   const totalSpend = matching.reduce((sum, s) => sum + (simulation.abcXyzMap[s.id]?.annualValueInr ?? 0), 0);
   const atRisk = matching.filter((s) => (simulation.skuResults[s.id]?.stockoutProbBefore ?? 0) > 0.05).length;
-  const topExposed = [...matching].sort(
-    (a, b) => (simulation.skuResults[b.id]?.expectedLossBeforeInr ?? 0) - (simulation.skuResults[a.id]?.expectedLossBeforeInr ?? 0)
-  )[0];
+  const topExposed = findTopExposedSku(matching, simulation);
   const tone = atRisk > 0 ? "border-amber-200 bg-amber-50" : matching.length > 0 ? "border-emerald-200 bg-emerald-50" : "border-slate-200 bg-slate-50";
 
   return (

@@ -120,8 +120,12 @@ src/
 │   ├── export/{cfoBrief.ts,indicNumbers.ts,poMessageDrafts.ts,screenExplain.ts}
 │   ├── security/{bodyLimit.ts,rateLimit.ts,simParams.ts,validator.ts,validatorHelpers.ts}
 │   ├── {constants.ts,format.ts,types.ts}
-└── __tests__/*.test.{ts,tsx} (12 files, 45+ tests)
+└── __tests__/*.test.{ts,tsx} (12 files, 46 tests)
 ```
+
+Additional repository engineering docs:
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Mermaid system flow, module boundaries, and performance design
+- [SECURITY.md](SECURITY.md) — Prompt-injection defense, bounded stream limits, rate limiting, and security headers
 
 ---
 
@@ -131,7 +135,7 @@ src/
 cp .env.example .env.local
 # Set GEMINI_API_KEY in .env.local
 npm ci
-npm run typecheck && npm run lint && npm test && npm run build
+npm run check   # runs typecheck + lint + test + build
 ```
 
 Live E2E smoke verification:

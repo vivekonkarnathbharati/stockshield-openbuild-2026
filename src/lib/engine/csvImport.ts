@@ -4,8 +4,8 @@ import type { CustomerId, SkuCategory, SkuItem, SupplierId } from "@/lib/types";
 const VALID_CATEGORIES = new Set<string>(SKU_CATEGORIES);
 const VALID_SUPPLIERS = new Set<string>(SUPPLIER_IDS);
 
-export const MAX_CUSTOM_SKUS = 40;
-export const MAX_CSV_BYTES = MAX_BODY_BYTES;
+const MAX_CUSTOM_SKUS = 40;
+const MAX_CSV_BYTES = MAX_BODY_BYTES;
 
 export const SAMPLE_SKU_CSV = [
   "id,name,category,supplierId,unitCostInr,lineStopCostPerDayInr,dailyDemandMean,dailyDemandStd,baseLeadTimeDays,currentStock",
@@ -23,7 +23,7 @@ export interface CsvImportSummary {
 }
 
 /** Splits a single CSV line respecting RFC-4180 double-quoted fields. */
-export function parseCsvLine(line: string): string[] {
+function parseCsvLine(line: string): string[] {
   const cells: string[] = [];
   let cur = "";
   let inQuotes = false;

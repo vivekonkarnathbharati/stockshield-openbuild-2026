@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { Package, Sparkles, TrendingUp, Truck, X } from "lucide-react";
 import { VoiceAndFileBar } from "@/components/VoiceAndFileBar";
 import { MAX_MESSAGE_CHARS } from "@/lib/constants";
@@ -55,7 +56,7 @@ function ShockChips({ shocks, onRemoveShock }: { shocks: SupplyShock[]; onRemove
   );
 }
 
-export function DisruptionPanel(props: DisruptionPanelProps) {
+export const DisruptionPanel = memo(function DisruptionPanel(props: DisruptionPanelProps) {
   return (
     <section aria-label="Disruption Input and Controls" className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
       <div className="flex flex-col gap-3">
@@ -103,4 +104,4 @@ export function DisruptionPanel(props: DisruptionPanelProps) {
       </div>
     </section>
   );
-}
+});

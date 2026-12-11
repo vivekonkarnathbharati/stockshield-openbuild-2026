@@ -6,18 +6,13 @@ import { Check, Copy, MessageSquareText } from "lucide-react";
 import { ResidualRiskBox } from "@/components/ResidualRiskBar";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { buildCfoBrief } from "@/lib/export/cfoBrief";
-import type { AbcXyzClass, PoRecommendation, SimulationSummary, SkuItem, SkuSimulation } from "@/lib/types";
+import type { PoRecommendation, SimulationSummary, SkuItem } from "@/lib/types";
 
 const PoMessageModal = dynamic(() => import("@/components/PoMessageModal").then((m) => m.PoMessageModal));
 
 interface PoTableProps {
   skus: readonly SkuItem[];
-  recommendations: PoRecommendation[];
-  skuResults: Record<string, SkuSimulation>;
-  abcXyzMap: Record<string, AbcXyzClass>;
-  budgetInr: number;
-  capitalUsedInr: number;
-  simulation?: SimulationSummary;
+  simulation: SimulationSummary;
   selectedSkuId?: string;
   allowExpedited?: boolean;
   onEnableExpedited?: () => void;
@@ -109,23 +104,13 @@ function PoTableHeader({
   );
 }
 
-export const PoTable = memo(function PoTable({ skus, recommendations, skuResults, abcXyzMap, budgetInr, capitalUsedInr, simulation, selectedSkuId, allowExpedited, onEnableExpedited, onSelectSku }: PoTableProps) {
+export const PoTable = memo(function PoTable({ skus, simulation, selectedSkuId, allowExpedited, onEnableExpedited, onSelectSku }: PoTableProps) {
+  const { recommendations, skuResults, abcXyzMap, budgetInr, capitalUsedInr } = simulation;
   const [draftRec, setDraftRec] = useState<PoRecommendation | null>(null);
   const { copied: copiedBrief, copy } = useCopyToClipboard();
 
   const handleCopyBrief = () => {
-    const summary: SimulationSummary = simulation ?? {
-      budgetInr, capitalUsedInr, expeditedEnabled: recommendations.some((r) => r.isExpedited),
-      weightedRiskBeforePct: 0, weightedRiskAfterPct: 0,
-      expectedLossBeforeInr: Object.values(skuResults).reduce((s, r) => s + r.expectedLossBeforeInr, 0),
-      expectedLossAfterInr: Object.values(skuResults).reduce((s, r) => s + r.expectedLossAfterInr, 0),
-      expectedLossAvoidedInr: recommendations.reduce((s, r) => s + r.expectedLossAvoidedInr, 0),
-      skusProtectedCount: recommendations.length,
-      probReducedCount: recommendations.filter((r) => r.stockoutProbAfter < r.stockoutProbBefore).length,
-      atRiskSkuCount: Object.values(skuResults).filter((r) => r.stockoutProbBefore > 0.05).length,
-      simulationIterations: 500, recommendations, skuResults, abcXyzMap, metricsMap: {},
-    };
-    void copy(buildCfoBrief(summary));
+    void copy(buildCfoBrief(simulation));
   };
 
   return (

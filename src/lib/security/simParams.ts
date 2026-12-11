@@ -6,14 +6,14 @@ import { readBoundedJson } from "@/lib/security/bodyLimit";
 import { checkRateLimit } from "@/lib/security/rateLimit";
 import type { ServiceLevel, SkuItem, SupplyShock } from "@/lib/types";
 
-export const VALID_SERVICE_LEVELS = new Set<number>([90, 95, 99]);
+const VALID_SERVICE_LEVELS = new Set<number>([90, 95, 99]);
 export const NO_STORE = { "Cache-Control": "no-store" };
 
 export function jsonError(error: string, status: number): NextResponse {
   return NextResponse.json({ error }, { status, headers: NO_STORE });
 }
 
-export function getClientIp(req: Request): string {
+function getClientIp(req: Request): string {
   const fwd = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   if (fwd) return fwd;
   const realIp = req.headers.get("x-real-ip")?.trim();

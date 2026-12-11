@@ -42,6 +42,17 @@ async function main() {
   });
   await assertStatus("POST /api/analyze injection block", injection, 400);
 
+  const whatIf = await fetch(`${BASE_URL}/api/what-if`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: "What if Chakan Foundry delays 10 days and Pune Motors demand spikes 25%?",
+      budgetInr: 150000,
+      serviceLevel: 95,
+    }),
+  });
+  await assertStatus("POST /api/what-if", whatIf, 200);
+
   const badJson = await fetch(`${BASE_URL}/api/analyze`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -56,7 +67,7 @@ async function main() {
   });
   await assertStatus("POST /api/analyze 413 cap", oversize, 413);
 
-  process.stdout.write(`SMOKE PASS (${BASE_URL}): health=200, sim=200, analyze=200, inj=400, badJson=400, cap=413\n`);
+  process.stdout.write(`SMOKE PASS (${BASE_URL}): health=200, sim=200, analyze=200, whatIf=200, inj=400, badJson=400, cap=413\n`);
 }
 
 main().catch((err) => {

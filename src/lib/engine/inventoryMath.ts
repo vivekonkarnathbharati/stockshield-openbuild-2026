@@ -7,7 +7,7 @@ import {
 import { roundTo } from "@/lib/format";
 import type { InventoryMetrics, ServiceLevel, SkuItem, SupplyShock } from "@/lib/types";
 
-export const Z_SCORES: Record<ServiceLevel, number> = {
+const Z_SCORES: Record<ServiceLevel, number> = {
   90: 1.282,
   95: 1.645,
   99: 2.326,

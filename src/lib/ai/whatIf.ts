@@ -1,7 +1,7 @@
 import { callGeminiWithTimeout } from "@/lib/ai/client";
 import { parseWithDeterministicFallback } from "@/lib/ai/parser";
 import { MAX_BUDGET_INR, SERVICE_LEVELS } from "@/lib/constants";
-import { fmtInr } from "@/lib/format";
+import { fmtInr, roundTo } from "@/lib/format";
 import { validateProposedShocks } from "@/lib/security/validator";
 import type {
   AuditEntry,
@@ -163,13 +163,13 @@ export function buildWhatIfDelta(
   };
 }
 
-export function buildDeterministicMitigation(
+function buildDeterministicMitigation(
   beforeSim: SimulationSummary,
   afterSim: SimulationSummary,
   scenario: WhatIfScenarioParams
 ): { mitigationSteps: string[]; negotiationDraft: string } {
   const top = afterSim.recommendations[0];
-  const riskDelta = Number((afterSim.weightedRiskAfterPct - beforeSim.weightedRiskAfterPct).toFixed(1));
+  const riskDelta = roundTo(afterSim.weightedRiskAfterPct - beforeSim.weightedRiskAfterPct, 1);
   const riskNote = riskDelta > 0 ? `+${riskDelta}%` : `${riskDelta}%`;
   const step1 = `Post-shock weighted stockout risk shifts to ${afterSim.weightedRiskAfterPct}% (${riskNote} vs current plan), with ${afterSim.atRiskSkuCount} SKUs exposed.`;
   const step2 = top

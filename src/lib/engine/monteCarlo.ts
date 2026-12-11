@@ -9,7 +9,7 @@ import type { DailyBand, SkuItem } from "@/lib/types";
 export { DEFAULT_SIM_ITERATIONS, HORIZON_DAYS, MAX_SIM_ITERATIONS };
 
 /** Deterministic seeded PRNG (Mulberry32). */
-export function createMulberry32(seed: number): () => number {
+function createMulberry32(seed: number): () => number {
   let state = seed >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;
