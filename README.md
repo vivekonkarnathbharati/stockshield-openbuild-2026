@@ -6,7 +6,7 @@
 
 **Event:** AI OpenBuild 2026  
 **Track:** Practical AI Decision-Support / Supply Chain Copilot  
-**Live Application:** https://stockshield-nmiet-2026.vercel.app *(deploy your OpenBuild copy to update)*
+**Live Application:** https://stockshield-openbuild-2026.vercel.app
 
 ---
 
@@ -43,7 +43,7 @@ Using an **"AI Proposes, App Decides"** architecture:
 | **Security & Responsible Implementation** | Server-only API key, `20 KB` streaming body cap (`413`), LRU IP rate limiter, validator & quote verification | `src/lib/security/*.ts`, `next.config.ts` |
 | **New AI What-If Copilot** | Natural-language scenario translator (`shocks`, `budgetInr`, `serviceLevel`, `allowExpedited`), pre/post risk delta, mitigation bullets & supplier-negotiation draft with deterministic fallback | `src/app/api/what-if/route.ts`, `src/lib/ai/whatIf.ts`, `src/components/WhatIfCopilotPanel.tsx` |
 | **AI Transparency & Limitations** | Model disclosure (`gemini-3.5-flash-lite`), representative input→output example, explicit failure modes/constraints & pre-existing work disclosure card | `src/components/AiTransparencyCard.tsx` |
-| **Code Quality & Testing** | ESLint enforced (`complexity <= 15`, `max-params <= 5`, `max-lines <= 250`, `max-lines-per-function <= 60`), 45 Vitest/RTL tests across 12 test files + live smoke script | `eslint.config.mjs`, `src/__tests__/*`, `scripts/smoke.ts` |
+| **Code Quality & Testing** | ESLint enforced (`complexity <= 15`, `max-params <= 5`, `max-lines <= 250`, `max-lines-per-function <= 60`), 46 Vitest/RTL tests across 12 test files + live smoke script | `eslint.config.mjs`, `src/__tests__/*`, `scripts/smoke.ts` |
 
 ---
 
